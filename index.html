@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StillMind — Premium Meditation Hardware</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --primary:#0066cc;--primary-focus:#0071e3;--primary-on-dark:#2997ff;
+  --ink:#1d1d1f;--body:#1d1d1f;--body-on-dark:#ffffff;--body-muted:#cccccc;
+  --ink-muted-80:#333333;--ink-muted-48:#7a7a7a;
+  --divider-soft:#f0f0f0;--hairline:#e0e0e0;
+  --canvas:#ffffff;--canvas-parchment:#f5f5f7;--surface-pearl:#fafafc;
+  --surface-tile-1:#272729;--surface-tile-2:#2a2a2c;--surface-tile-3:#252527;
+  --surface-black:#000000;--surface-chip:#d2d2d7;--on-primary:#ffffff;--on-dark:#ffffff;
+  --font-display:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --font-text:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-text);font-size:17px;font-weight:400;line-height:1.47;letter-spacing:-0.374px;color:var(--ink);background:var(--canvas);-webkit-font-smoothing:antialiased}
+a{text-decoration:none;color:inherit}
+img{display:block;max-width:100%}
+.nav{position:sticky;top:0;z-index:100;background:var(--surface-black);height:44px;display:flex;align-items:center;justify-content:center}
+.nav-inner{width:100%;max-width:980px;padding:0 22px;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{font-size:12px;font-weight:400;letter-spacing:-0.12px;color:var(--on-dark);opacity:.9}
+.nav-links{display:flex;gap:28px;list-style:none}
+.nav-links a{font-size:12px;font-weight:400;letter-spacing:-0.12px;color:var(--on-dark);opacity:.8;transition:opacity .2s}
+.nav-links a:active{opacity:1}
+.sub-nav{position:sticky;top:44px;z-index:99;height:52px;background:rgba(245,245,247,.8);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);display:flex;align-items:center;border-bottom:1px solid rgba(0,0,0,.08)}
+.sub-nav-inner{width:100%;max-width:980px;margin:0 auto;padding:0 22px;display:flex;align-items:center;justify-content:space-between}
+.sub-nav-title{font-family:var(--font-display);font-size:21px;font-weight:600;line-height:1.19;letter-spacing:.231px;color:var(--ink)}
+.sub-nav-links{display:flex;align-items:center;gap:24px}
+.sub-nav-links a{font-size:14px;font-weight:400;line-height:1.29;letter-spacing:-.224px;color:var(--ink)}
+.btn-primary{display:inline-flex;align-items:center;justify-content:center;background:var(--primary);color:var(--on-primary);font-size:17px;font-weight:400;line-height:1.47;letter-spacing:-.374px;border:none;border-radius:9999px;padding:11px 22px;cursor:pointer;transition:transform .15s}
+.btn-primary:active{transform:scale(.95)}
+.btn-primary:focus{outline:2px solid var(--primary-focus);outline-offset:2px}
+.btn-secondary{display:inline-flex;align-items:center;justify-content:center;background:transparent;color:var(--primary);font-size:17px;font-weight:400;border:1px solid var(--primary);border-radius:9999px;padding:11px 22px;cursor:pointer;transition:transform .15s}
+.btn-secondary:active{transform:scale(.95)}
+.btn-store{display:inline-flex;align-items:center;justify-content:center;background:var(--primary);color:var(--on-primary);font-size:18px;font-weight:300;line-height:1;border:none;border-radius:9999px;padding:14px 28px;cursor:pointer;transition:transform .15s}
+.btn-store:active{transform:scale(.95)}
+.link-blue{color:var(--primary);font-size:17px;font-weight:400}
+.link-blue-dark{color:var(--primary-on-dark);font-size:17px;font-weight:400}
+.hero{background:var(--canvas-parchment);text-align:center;padding:80px 22px 0;overflow:hidden}
+.hero-eyebrow{font-size:14px;font-weight:600;line-height:1.29;letter-spacing:-.224px;color:var(--primary);margin-bottom:8px}
+.hero h1{font-family:var(--font-display);font-size:56px;font-weight:600;line-height:1.07;letter-spacing:-.28px;color:var(--ink);max-width:720px;margin:0 auto 12px}
+.hero-lead{font-family:var(--font-display);font-size:28px;font-weight:400;line-height:1.14;letter-spacing:.196px;color:var(--ink);max-width:560px;margin:0 auto 28px}
+.hero-ctas{display:flex;gap:16px;justify-content:center;margin-bottom:64px;flex-wrap:wrap}
+.hero-product{width:100%;max-width:680px;margin:0 auto;aspect-ratio:4/3;background:linear-gradient(160deg,#e8e8ed 0%,#d2d2d7 40%,#c8c8cd 100%);border-radius:18px 18px 0 0;position:relative;box-shadow:rgba(0,0,0,.22) 3px 5px 30px 0;display:flex;align-items:center;justify-content:center}
+.hero-product-inner{width:55%;aspect-ratio:1;background:linear-gradient(145deg,#f5f5f7,#d2d2d7);border-radius:50%;box-shadow:inset 0 2px 8px rgba(255,255,255,.6),0 8px 32px rgba(0,0,0,.12);display:flex;align-items:center;justify-content:center}
+.hero-product-core{width:40%;aspect-ratio:1;background:linear-gradient(180deg,#1d1d1f,#333);border-radius:50%;box-shadow:0 0 40px rgba(0,102,204,.15)}
+.tile{text-align:center;padding:80px 22px;overflow:hidden}
+.tile-light{background:var(--canvas);color:var(--ink)}
+.tile-parchment{background:var(--canvas-parchment);color:var(--ink)}
+.tile-dark{background:var(--surface-tile-1);color:var(--on-dark)}
+.tile-dark-2{background:var(--surface-tile-2);color:var(--on-dark)}
+.tile-dark-3{background:var(--surface-tile-3);color:var(--on-dark)}
+.tile h2{font-family:var(--font-display);font-size:40px;font-weight:600;line-height:1.1;letter-spacing:0;margin-bottom:8px}
+.tile-tagline{font-family:var(--font-display);font-size:28px;font-weight:400;line-height:1.14;letter-spacing:.196px;margin-bottom:20px;opacity:.9}
+.tile-body{font-size:17px;font-weight:400;line-height:1.47;letter-spacing:-.374px;max-width:520px;margin:0 auto 24px}
+.tile-dark .tile-body,.tile-dark-2 .tile-body,.tile-dark-3 .tile-body{color:var(--body-muted)}
+.tile-ctas{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin-bottom:48px}
+.tile-product{width:100%;max-width:520px;margin:0 auto;aspect-ratio:16/10;border-radius:0;position:relative;display:flex;align-items:center;justify-content:center}
+.tile-light .tile-product,.tile-parchment .tile-product{background:linear-gradient(160deg,#f0f0f5,#e0e0e5);box-shadow:rgba(0,0,0,.22) 3px 5px 30px 0}
+.tile-dark .tile-product,.tile-dark-2 .tile-product,.tile-dark-3 .tile-product{background:linear-gradient(160deg,#1a1a1c,#333336)}
+.product-shape{width:45%;aspect-ratio:3/4;border-radius:24px;position:relative}
+.tile-light .product-shape,.tile-parchment .product-shape{background:linear-gradient(180deg,#fafafc,#d2d2d7);box-shadow:0 12px 40px rgba(0,0,0,.15)}
+.tile-dark .product-shape,.tile-dark-2 .product-shape{background:linear-gradient(180deg,#3a3a3c,#1d1d1f);box-shadow:0 12px 40px rgba(0,0,0,.4)}
+.product-ring{position:absolute;inset:18%;border:2px solid rgba(0,102,204,.3);border-radius:50%}
+.features{background:var(--canvas);padding:80px 22px}
+.features-inner{max-width:980px;margin:0 auto}
+.features h2{font-family:var(--font-display);font-size:40px;font-weight:600;line-height:1.1;text-align:center;margin-bottom:12px}
+.features-sub{font-size:21px;font-weight:600;line-height:1.19;letter-spacing:.231px;text-align:center;color:var(--ink-muted-80);margin-bottom:48px}
+.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.feature-card{background:var(--canvas);border:1px solid var(--hairline);border-radius:18px;padding:24px;text-align:left}
+.feature-icon{width:48px;height:48px;border-radius:11px;background:var(--canvas-parchment);margin-bottom:16px;display:flex;align-items:center;justify-content:center}
+.feature-icon span{font-size:22px}
+.feature-card h3{font-size:17px;font-weight:600;line-height:1.24;letter-spacing:-.374px;margin-bottom:6px}
+.feature-card p{font-size:14px;font-weight:400;line-height:1.43;letter-spacing:-.224px;color:var(--ink-muted-80)}
+.band-quote{background:var(--surface-tile-1);color:var(--on-dark);text-align:center;padding:80px 22px}
+.band-quote blockquote{font-family:var(--font-display);font-size:40px;font-weight:600;line-height:1.1;max-width:720px;margin:0 auto 20px}
+.band-quote cite{font-size:17px;font-weight:400;color:var(--body-muted);font-style:normal}
+.band-quote .link-blue-dark{display:inline-block;margin-top:24px}
+.utility{background:var(--canvas-parchment);padding:80px 22px}
+.utility-inner{max-width:980px;margin:0 auto;text-align:center}
+.utility h2{font-family:var(--font-display);font-size:40px;font-weight:600;line-height:1.1;margin-bottom:12px}
+.utility-sub{font-size:21px;font-weight:400;line-height:1.19;color:var(--ink-muted-80);margin-bottom:40px}
+.utility-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;text-align:left}
+.utility-card{background:var(--canvas);border:1px solid var(--hairline);border-radius:18px;padding:24px}
+.utility-img{width:100%;aspect-ratio:1;border-radius:8px;margin-bottom:16px;display:flex;align-items:center;justify-content:center}
+.utility-img-1{background:linear-gradient(145deg,#e8eef8,#c5d4ec)}
+.utility-img-2{background:linear-gradient(145deg,#f0e8f5,#dcc5ec)}
+.utility-img-3{background:linear-gradient(145deg,#e8f5ef,#c5ecd8)}
+.utility-img-shape{width:50%;aspect-ratio:1;border-radius:50%;opacity:.7}
+.utility-img-1 .utility-img-shape{background:var(--primary)}
+.utility-img-2 .utility-img-shape{background:#8b5cf6}
+.utility-img-3 .utility-img-shape{background:#10b981}
+.utility-card h3{font-size:17px;font-weight:600;line-height:1.24;letter-spacing:-.374px;margin-bottom:4px}
+.utility-card .price{font-size:17px;font-weight:400;color:var(--ink-muted-80);margin-bottom:8px}
+.utility-card .link-blue{font-size:14px}
+.footer{background:var(--canvas-parchment);padding:64px 22px 32px;color:var(--ink-muted-80)}
+.footer-inner{max-width:980px;margin:0 auto}
+.footer-top{font-size:12px;font-weight:400;line-height:1.5;letter-spacing:-.12px;padding-bottom:20px;border-bottom:1px solid var(--hairline);margin-bottom:24px}
+.footer-cols{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-bottom:32px}
+.footer-cols h4{font-size:14px;font-weight:600;line-height:1.29;letter-spacing:-.224px;color:var(--ink);margin-bottom:12px}
+.footer-cols a{display:block;font-size:12px;font-weight:400;line-height:2.2;letter-spacing:-.12px;color:var(--ink-muted-80)}
+.footer-cols a:hover{color:var(--ink);text-decoration:underline}
+.footer-bottom{border-top:1px solid var(--hairline);padding-top:16px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:12px;letter-spacing:-.12px;color:var(--ink-muted-48)}
+@media(max-width:833px){
+  .nav-links{display:none}
+  .hero h1{font-size:40px}
+  .hero-lead{font-size:21px}
+  .tile h2,.features h2,.utility h2,.band-quote blockquote{font-size:34px}
+  .feature-grid,.utility-grid{grid-template-columns:1fr}
+  .footer-cols{grid-template-columns:1fr 1fr}
+  .tile{padding:48px 22px}
+}
+@media(max-width:640px){
+  .hero h1{font-size:34px}
+  .hero-lead{font-size:19px}
+  .tile h2{font-size:28px}
+  .footer-cols{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">StillMind</a>
+    <ul class="nav-links">
+      <li><a href="#halo">Halo</a></li>
+      <li><a href="#app">App</a></li>
+      <li><a href="#studio">Studio</a></li>
+      <li><a href="#accessories">Accessories</a></li>
+      <li><a href="#support">Support</a></li>
+    </ul>
+    <a href="#buy" class="nav-logo" style="opacity:.8">Bag</a>
+  </div>
+</nav>
+<div class="sub-nav">
+  <div class="sub-nav-inner">
+    <span class="sub-nav-title">StillMind</span>
+    <div class="sub-nav-links">
+      <a href="#overview">Overview</a>
+      <a href="#features">Features</a>
+      <a href="#buy" class="btn-primary" style="font-size:14px;padding:8px 16px">Buy</a>
+    </div>
+  </div>
+</div>
+
+<section class="hero" id="overview">
+  <p class="hero-eyebrow">New</p>
+  <h1>Quiet is a technology.</h1>
+  <p class="hero-lead">StillMind Halo. Precision meditation hardware for the modern mind.</p>
+  <div class="hero-ctas">
+    <a href="#features" class="btn-primary">Learn more</a>
+    <a href="#buy" class="btn-store">Buy</a>
+  </div>
+  <div class="hero-product" aria-hidden="true">
+    <div class="hero-product-inner">
+      <div class="hero-product-core"></div>
+    </div>
+  </div>
+</section>
+
+<section class="tile tile-dark" id="halo">
+  <h2>StillMind Halo</h2>
+  <p class="tile-tagline">A ring of calm. Engineered to disappear.</p>
+  <p class="tile-body">Ultra-thin titanium band with biometric sensors that guide breath, heart rate, and focus — without a screen, without a sound.</p>
+  <div class="tile-ctas">
+    <a href="#features" class="btn-primary">Learn more</a>
+    <a href="#buy" class="link-blue-dark">Buy ›</a>
+  </div>
+  <div class="tile-product" aria-hidden="true">
+    <div class="product-shape"><div class="product-ring"></div></div>
+  </div>
+</section>
+
+<section class="tile tile-light" id="app">
+  <h2>StillMind App</h2>
+  <p class="tile-tagline">Sessions that adapt to you.</p>
+  <p class="tile-body">Adaptive programs for sleep, focus, and recovery. Haptic cues from Halo. Zero notifications. Full presence.</p>
+  <div class="tile-ctas">
+    <a href="#features" class="btn-primary">Learn more</a>
+    <a href="#buy" class="link-blue">Buy ›</a>
+  </div>
+  <div class="tile-product" aria-hidden="true">
+    <div class="product-shape" style="aspect-ratio:9/16;width:28%;border-radius:28px"></div>
+  </div>
+</section>
+
+<section class="tile tile-dark-2" id="studio">
+  <h2>StillMind Studio</h2>
+  <p class="tile-tagline">Guided by masters. Measured by science.</p>
+  <p class="tile-body">Live and on-demand sessions with world-class teachers. Every breath tracked. Every session refined.</p>
+  <div class="tile-ctas">
+    <a href="#features" class="btn-primary">Learn more</a>
+    <a href="#buy" class="link-blue-dark">Subscribe ›</a>
+  </div>
+  <div class="tile-product" aria-hidden="true">
+    <div class="product-shape" style="width:60%;aspect-ratio:16/9;border-radius:12px"></div>
+  </div>
+</section>
+
+<section class="tile tile-parchment">
+  <h2>Haptic Breath Guide</h2>
+  <p class="tile-tagline">Feel the pace. Forget the screen.</p>
+  <p class="tile-body">Subtle pulses expand and contract with your breath cycle. Eyes closed. Mind open. No audio required.</p>
+  <div class="tile-ctas">
+    <a href="#features" class="link-blue">Learn more ›</a>
+  </div>
+  <div class="tile-product" aria-hidden="true">
+    <div class="product-shape" style="width:40%;aspect-ratio:1;border-radius:50%"></div>
+  </div>
+</section>
+
+<section class="features" id="features">
+  <div class="features-inner">
+    <h2>Designed for stillness.</h2>
+    <p class="features-sub">Every detail serves the practice.</p>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="feature-icon"><span>◎</span></div>
+        <h3>Biometric sensing</h3>
+        <p>Heart rate variability, skin temperature, and motion — fused into a single calm score after every session.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><span>◇</span></div>
+        <h3>Aerospace titanium</h3>
+        <p>Grade 5 titanium shell, 2.8 mm thin. Waterproof to 50 m. Wear it through sleep, swim, and storm.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><span>△</span></div>
+        <h3>Seven-day charge</h3>
+        <p>Magnetic dock. Full charge in 45 minutes. Adaptive power that lasts a week of daily practice.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><span>○</span></div>
+        <h3>Privacy first</h3>
+        <p>On-device processing for biometrics. Your mind data never leaves your phone without explicit consent.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><span>□</span></div>
+        <h3>Silent mode</h3>
+        <p>No LEDs. No buzzes beyond intentional haptics. StillMind stays invisible until you need it.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><span>✦</span></div>
+        <h3>Adaptive programs</h3>
+        <p>AI that learns your stress patterns and suggests the right session length, time, and breath ratio.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band-quote">
+  <blockquote>“The most refined meditation instrument I have ever used.”</blockquote>
+  <cite>— Dr. Elena Voss, Cognitive Neuroscience Lab</cite>
+  <br>
+  <a href="#features" class="link-blue-dark">Read the research ›</a>
+</section>
+
+<section class="utility" id="accessories">
+  <div class="utility-inner">
+    <h2>Complete the practice.</h2>
+    <p class="utility-sub">Accessories crafted to the same standard.</p>
+    <div class="utility-grid">
+      <div class="utility-card">
+        <div class="utility-img utility-img-1"><div class="utility-img-shape"></div></div>
+        <h3>Magnetic Dock</h3>
+        <p class="price">$49</p>
+        <a href="#buy" class="link-blue">Buy ›</a>
+      </div>
+      <div class="utility-card">
+        <div class="utility-img utility-img-2"><div class="utility-img-shape"></div></div>
+        <h3>Travel Case</h3>
+        <p class="price">$79</p>
+        <a href="#buy" class="link-blue">Buy ›</a>
+      </div>
+      <div class="utility-card">
+        <div class="utility-img utility-img-3"><div class="utility-img-shape"></div></div>
+        <h3>Studio Annual</h3>
+        <p class="price">$99/yr</p>
+        <a href="#buy" class="link-blue">Subscribe ›</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tile tile-dark-3" id="buy">
+  <h2>Begin with stillness.</h2>
+  <p class="tile-tagline">StillMind Halo from $349.</p>
+  <div class="tile-ctas">
+    <a href="#" class="btn-store">Buy Halo</a>
+    <a href="#features" class="link-blue-dark">Compare models ›</a>
+  </div>
+</section>
+
+<footer class="footer" id="support">
+  <div class="footer-inner">
+    <p class="footer-top">StillMind hardware and the StillMind App are designed to support mindfulness practice. Not a medical device. Consult a physician for health conditions.</p>
+    <div class="footer-cols">
+      <div>
+        <h4>Shop and Learn</h4>
+        <a href="#halo">Halo</a>
+        <a href="#app">App</a>
+        <a href="#studio">Studio</a>
+        <a href="#accessories">Accessories</a>
+      </div>
+      <div>
+        <h4>Account</h4>
+        <a href="#">Manage Account</a>
+        <a href="#">StillMind ID</a>
+        <a href="#">Order Status</a>
+        <a href="#">Returns</a>
+      </div>
+      <div>
+        <h4>StillMind Store</h4>
+        <a href="#">Find a Store</a>
+        <a href="#">Genius Session</a>
+        <a href="#">Today at StillMind</a>
+        <a href="#">Financing</a>
+      </div>
+      <div>
+        <h4>About StillMind</h4>
+        <a href="#">Newsroom</a>
+        <a href="#">Leadership</a>
+        <a href="#">Careers</a>
+        <a href="#">Investors</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>Copyright © 2026 StillMind Inc. All rights reserved.</span>
+      <span>Privacy Policy · Terms of Use · Sales Policy</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
